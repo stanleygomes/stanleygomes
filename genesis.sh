@@ -31,7 +31,8 @@ main() {
     local plain=(); if gh auth login --help 2>&1 | grep -q -- --insecure-storage; then plain=(--insecure-storage); fi
     echo "🔑 Open https://github.com/login/device on any device and type the code below."
     # Without a terminal, gh asks nothing: it only shows the code and waits
-    BROWSER=true GIT_CONFIG_GLOBAL=$GH_CONFIG_DIR/git gh auth login --hostname github.com --git-protocol https --web "${plain[@]}" < /dev/null 2>&1 | sed -u '/clipboard/d;/^ *exit status/d'
+    # Without the keyring either: gh would erase there the login that the user already has
+    BROWSER=true DBUS_SESSION_BUS_ADDRESS=unix:path=/dev/null GIT_CONFIG_GLOBAL=$GH_CONFIG_DIR/git gh auth login --hostname github.com --git-protocol https --web "${plain[@]}" < /dev/null 2>&1 | sed -u '/clipboard/d;/^ *exit status/d'
     gh api "repos/$repo/keys" -f title="$(hostname) ($USER)" -f key="$(cat "$key.pub")" -F read_only=true > /dev/null \
       || { echo "❌ GitHub did not accept the key of this machine." >&2; exit 1; }
     rm -rf "$GH_CONFIG_DIR"; unset GH_CONFIG_DIR; trap - EXIT
