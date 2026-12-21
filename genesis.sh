@@ -1,5 +1,6 @@
 #!/bin/bash
 # Installs genesis (private) on a new machine, and runs it:
+#   curl -fsSL https://raw.githubusercontent.com/stanleygomes/stanleygomes/master/genesis.sh | bash
 #   curl -fsSL https://raw.githubusercontent.com/stanleygomes/stanleygomes/master/genesis.sh | bash -s -- [playbook...]
 # The first time, approve a code on github.com/login/device. The machine gets its own key, that only reads genesis,
 # and the login of GitHub is thrown away. Lost the machine? Delete its key in the settings of the repository.
